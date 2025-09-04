@@ -1,0 +1,77 @@
+:root {
+      --bg: #fadadd;
+      --panel: #141a2f;
+      --muted: #141a2f;
+      --text: #141a2f;
+      --accent: #ffb8c6;
+      --accent-2: #a0e9ff;
+      --border: #f0768b;
+      --ok: #17c964;
+      --warn: #f5a524;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+      background: radial-gradient(1200px 700px at 20% -10%, #11204a33, transparent),
+                  radial-gradient(1200px 700px at 120% 10%, #0b5fff22, transparent), var(--bg);
+      color: var(--text);
+    }
+    header {
+      position: static; top: 0; z-index: 50; backdrop-filter: blur(8px);
+      background: color-mix(in oklab, var(--bg) 70%, #c60b0b 30% / 40%);
+      border-bottom: 1px solid var(--border);
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    h1 { font-size: clamp(24px, 4vw, 36px); margin: 0; }
+    p.lead { color: var(--muted); margin: 8px 0 0; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 24px; }
+    .card { background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 18px; box-shadow: 0 10px 30px #00000033; }
+    .card h2 { font-size: 18px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+    .desc { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 10px 0 14px; }
+    .demo { background: #ebc2af; border: 1px dashed #f0768b; border-radius: 12px; padding: 14px; display: grid; gap: 10px; }
+
+    label { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+    input[type="text"], select { width: 100%; background: #ffffff; border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 10px 12px; outline: none; }
+    input[type="text"]:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #6aa5ff33; }
+
+    .btn { appearance: none; border: 1px solid color-mix(in oklab, var(--accent) 60%, white 10%);
+      background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 50%, #ddadaf 50%), #591a3b);
+      color: #fff; padding: 10px 14px; border-radius: 12px; cursor: pointer; font-weight: 600; }
+    .btn:hover { filter: brightness(1.05); }
+
+    .link { color: var(--accent-2); text-underline-offset: 3px; }
+
+    /* Tabs */
+    .tabs { display: grid; gap: 10px; }
+    .tablist { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab {
+      border: 1px solid var(--border); background: #ddadaf; color: var(--text);
+      padding: 8px 12px; border-radius: 999px; cursor: pointer; font-size: 14px;
+    }
+    .tab[aria-selected="true"] { background: #ddadaf; border-color: var(--accent); box-shadow: 0 0 0 2px #6aa5ff33 inset; }
+    .tabpanel { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #ddadaf; }
+
+    /* Tooltip */
+    .tip { position: relative; display: inline-flex; align-items: center; gap: 6px; }
+    .tip .bubble { position: absolute; bottom: calc(100% + 8px); left: 0; transform: translateX(-10%);
+      background: #ddadaf; color: var(--text); border: 1px solid var(--border); padding: 8px 10px; border-radius: 10px; font-size: 13px; width: max(220px, 20ch);
+      opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; box-shadow: 0 10px 30px #00000055; }
+    .tip:hover .bubble, .tip:focus-within .bubble { opacity: 1; transform: translateX(0); }
+
+    /* Data grid */
+    .table-container { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; word-wrap: break-word; }
+    thead th { position: static; top: 0; background: #ddadaf; }
+    th, td { border-bottom: 1px solid #203054; padding: 10px; text-align: left; font-size: 14px; }
+    th.sortable { cursor: pointer; }
+    th.sortable::after { content: "\25B4\25BE"; font-size: 10px; opacity: .4; margin-left: 6px; }
+    tr:hover td { background: #ab58a2; }
+    .status { font-size: 13px; color: var(--muted); }
+    .badge { background: #0e1e3f; border: 1px solid var(--border); padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+
+    footer { margin: 40px 0 20px; text-align: center; color: var(--muted); font-size: 13px; }
+  

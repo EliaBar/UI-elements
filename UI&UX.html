@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Демо сторінка UI елементів — з поясненнями</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Демонстрація базових UI елементів</h1>
+    <p class="lead">Нижче — приклади та короткі пояснення того, коли і як варто використовувати кожен компонент інтерфейсу.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="grid">
+    <!-- 1. Radiobutton -->
+    <article class="card" id="radiobutton">
+      <h2>1) Radio Button </h2>
+      <p class="desc">Радіокнопки застосовують, коли користувач має вибрати <strong>лише один</strong> варіант із невеликого списку опцій. Усі кнопки належать до однієї групи та мають вигляд кружечків. Обраний кружок підсвічується.</p>
+      <div class="demo" role="group" aria-labelledby="ship-label">
+        <span id="ship-label" class="status">Обрати спосіб доставки:</span>
+        <label><input type="radio" name="ship" value="courier" checked> Кур'єр</label>
+        <label><input type="radio" name="ship" value="pickup"> Самовивіз</label>
+        <label><input type="radio" name="ship" value="nova"> Нова Пошта</label>
+      </div>
+    </article>
+
+    <!-- 2. Checkbox -->
+    <article class="card" id="checkbox">
+      <h2>2) Checkbox </h2>
+      <p class="desc">Чекбокси використовують для вибору декількох опцій з списку або для підтверджень (наприклад, згоди з умовами). Зазвичай відоражаються у виляді квадратиків. Біля ораних опцій в квадратику стоїть прапорець.
+      </p>
+      <div class="demo">
+        <label><input type="checkbox" value="email" checked> Отримувати новини на email</label>
+        <label><input type="checkbox" value="sms"> Отримувати SMS-сповіщення</label>
+        <label><input type="checkbox" value="terms"> Погоджуюсь із умовами використання</label>
+      </div>
+    </article>
+
+    <!-- 3. Text input -->
+    <article class="card" id="text-input">
+      <h2>3) Text Input </h2>
+      <p class="desc">Текстове поле для даних, які може ввести користувач: ім'я, email, пошук. Цей рядок може містити обмеження на довжину чи вміст. Перед початком вводу в текстовому полі може знаходитись placeholder, який дає приклад коректного вводу.
+      </p>
+      <div class="demo">
+        <label for="email">Email</label>
+        <input id="email" type="text" inputmode="email" placeholder="name@example.com" aria-describedby="email-help" />
+      </div>
+    </article>
+
+    <!-- 4. Tabs -->
+    <article class="card" id="tabs">
+      <h2>4) Tabs </h2>
+      <p class="desc">Вкладки групують споріднений контент на одному екрані. Добре підходять, коли блоків небагато та їх часто перемикають.
+      </p>
+      <div class="demo tabs" role="tablist" aria-label="Приклад вкладок">
+        <div class="tablist">
+          <button class="tab" role="tab" aria-selected="true" aria-controls="panel-1" id="tab-1">Опис</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="panel-2" id="tab-2">Характеристики</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="panel-3" id="tab-3">Відгуки</button>
+        </div>
+        <div class="tabpanel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+          Невеликий текст із загальною інформацією про продукт.
+        </div>
+        <div class="tabpanel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+          Список технічних параметрів та особливостей.
+        </div>
+        <div class="tabpanel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+          Оцінки користувачів, коментарі та питання.
+        </div>
+      </div>
+    </article>
+
+    <!-- 5. Button -->
+    <article class="card" id="button">
+      <h2>5) Button </h2>
+      <p class="desc">це інтерактивний елемент, який активується користувачем за допомогою миші, клавіатури, пальця, голосової команди або іншої допоміжної технології. Після активації він виконує дію, таку як надсилання форми або відкриття діалогового вікна.
+      </p>
+      <div class="demo">
+        <button id="saveBtn" class="btn" type="button">Зберегти</button>
+        <div id="saveStatus" class="status" role="status" aria-live="polite">Очікує на дію…</div>
+      </div>
+    </article>
+
+    <!-- 6. Text label -->
+    <article class="card" id="text-label">
+      <h2>6) Text Label </h2>
+      <p class="desc">Елемент <code>&lt;label&gt;</code> описує призначення поля вводу та може прив'язуватись через атрибут <code>for</code>. Це уможливлює доступность при кліку по підпису.
+      </p>
+      <div class="demo">
+        <label for="username">Ім'я користувача</label>
+        <input id="username" type="text" placeholder="elina_b" />
+      </div>
+    </article>
+
+    <!-- 7. Link -->
+    <article class="card" id="link">
+      <h2>7) Link </h2>
+      <p class="desc">Посилання веде на іншу сторінку або розділ. Два основних атриути: href: містить посилання та ref: вказує на те, як елемент, на який посилається, пов'язаний з документом, що його містить.
+      </p>
+      <div class="demo">
+        <a class="link" href="https://developer.mozilla.org/uk/" target="_blank" rel="noopener noreferrer">MDN українською</a>
+      </div>
+    </article>
+
+    <!-- 8. Tooltip -->
+    <article class="card" id="tooltip">
+      <h2>8) Tooltip </h2>
+      <p class="desc">Підказка коротко пояснює незрозумілий термін або іконку при навденні на елемент.
+      </p>
+      <div class="demo">
+        <div class="tip">
+          <button class="btn" aria-describedby="tip1">Що таке CVV?</button>
+          <div id="tip1" class="bubble" role="tooltip">CVV — це тризначний код безпеки на звороті банківської картки.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 9. Dropdown list -->
+    <article class="card" id="dropdown">
+      <h2>9) Dropdown List </h2>
+      <p class="desc">Випадний список корисний, коли опцій багато, але місця мало. Як і в Radiobutton можна обрати лише 1 відповідь.
+      </p>
+      <div class="demo">
+        <label for="country">Країна</label>
+        <select id="country">
+          <option value="">Оберіть країну…</option>
+          <option>Україна</option>
+          <option>Польща</option>
+          <option>Німеччина</option>
+          <option>США</option>
+          <option>Канада</option>
+        </select>
+      </div>
+    </article>
+
+    <!-- 10. Data grid -->
+    <article class="card" id="data-grid">
+      <h2>10) Data Grid </h2>
+      <p class="desc">Датагрід відображає табличні дані з можливістю сортування, пагінації та редагування. Нижче — простий приклад сортування за кліком на заголовок.
+      </p>
+      <div class="demo">
+        <div class="status">Порада: натисніть по заголовку «Ціна» або «Рейтинг», щоб відсортувати.</div>
+        <table role="grid" aria-label="Каталог товарів">
+          <thead>
+            <tr>
+              <th class="sortable" data-key="name">Товар</th>
+              <th>Категорія</th>
+              <th class="sortable" data-key="price" data-type="number">Ціна</th>
+              <th class="sortable" data-key="rating" data-type="number">Рейтинг</th>
+            </tr>
+          </thead>
+          <tbody id="gridBody">
+            <tr><td>Навушники X1</td><td>Аудіо</td><td data-value="1599">1 599 ₴</td><td data-value="4.5">4.5</td></tr>
+            <tr><td>Клавіатура K-Pro</td><td>Периферія</td><td data-value="2199">2 199 ₴</td><td data-value="4.7">4.7</td></tr>
+            <tr><td>Миша Swift</td><td>Периферія</td><td data-value="899">899 ₴</td><td data-value="4.3">4.3</td></tr>
+            <tr><td>Монітор 27”</td><td>Дисплеї</td><td data-value="7999">7 999 ₴</td><td data-value="4.8">4.8</td></tr>
+            <tr><td>Мікрофон Studio</td><td>Аудіо</td><td data-value="3299">3 299 ₴</td><td data-value="4.6">4.6</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+</main>
+
+<script>
+  // Tabs behavior (ARIA-friendly)
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const group = btn.closest('.tabs');
+      const allTabs = group.querySelectorAll('.tab');
+      const panels = group.querySelectorAll('[role="tabpanel"]');
+      allTabs.forEach(t => t.setAttribute('aria-selected', String(t === btn)));
+      panels.forEach(p => p.hidden = (p.id !== btn.getAttribute('aria-controls')));
+    });
+  });
+
+  // Button demo: set status text
+  document.getElementById('saveBtn').addEventListener('click', () => {
+    const el = document.getElementById('saveStatus');
+    el.textContent = '✔ Збережено!';
+    el.style.color = getComputedStyle(document.documentElement).getPropertyValue('--ok');
+    setTimeout(() => { el.textContent = 'Очікує на дію…'; el.style.color = ''; }, 2000);
+  });
+
+  // Data grid sorting
+  const gridBody = document.getElementById('gridBody');
+  function getCellValue(tr, key) {
+    const map = { name: 0, price: 2, rating: 3 };
+    const td = tr.children[map[key]];
+    const attrVal = td.getAttribute('data-value');
+    return attrVal ?? td.textContent.trim();
+  }
+  function sortBy(key, type, dir = 1) {
+    const rows = Array.from(gridBody.querySelectorAll('tr'));
+    rows.sort((a,b) => {
+      let va = getCellValue(a, key), vb = getCellValue(b, key);
+      if (type === 'number') { va = parseFloat(String(va).replace(/\s|₴/g,'')); vb = parseFloat(String(vb).replace(/\s|₴/g,'')); }
+      return (va > vb ? 1 : va < vb ? -1 : 0) * dir;
+    });
+    rows.forEach(r => gridBody.appendChild(r));
+  }
+  let lastSort = { key: null, dir: 1 };
+  document.querySelectorAll('th.sortable').forEach(th => {
+    th.addEventListener('click', () => {
+      const key = th.dataset.key; const type = th.dataset.type || 'string';
+      lastSort.dir = lastSort.key === key ? -lastSort.dir : 1;
+      lastSort.key = key; sortBy(key, type, lastSort.dir);
+    });
+  });
+</script>
+</body>
+</html>
